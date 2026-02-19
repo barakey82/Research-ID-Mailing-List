@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>חיפוש</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h3>ניווט</h3>
+            <ul><li><a href="01-hub.html">🏠 דף הבית</a></li><li><a href="00-plan-start_here.html">00-Plan-Start_Here</a></li><li><a href="01-hub.html">01-Hub</a></li><li><a href="02-flow-specification.html">02 - Flow Specification</a></li><li><a href="03-flow-steps.html">03 - Flow Steps</a></li><li><a href="04-excel-structure.html">04 - Excel Structure</a></li><li><a href="05-permissions.html">05 - Permissions</a></li><li><a href="06-logs.html">06 - Logs</a></li></ul>
+        </nav>
+        <main class="content">
+            <h1>חיפוש</h1>
+            <input type="text" id="search-input" placeholder="חיפוש לפי תגיות או טקסט...">
+            <div id="search-results"></div>
+        </main>
+    </div>
+    <script src="search_index.js"></script>
+    <script>
+        const searchInput = document.getElementById('search-input');
+        const resultsContainer = document.getElementById('search-results');
+        const urlParams = new URLSearchParams(window.location.search);
+        const tagQuery = urlParams.get('tag');
+
+        function renderResults(results) {
+            resultsContainer.innerHTML = '';
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<p>לא נמצאו תוצאות.</p>';
+                return;
+            }
+            results.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'search-result';
+                div.innerHTML = `
+                    <h3><a href="${item.path}">${item.title}</a></h3>
+                    <div class="meta">תגיות: ${item.tags.map(t => '#' + t).join(', ')}</div>
+                    <div class="snippet">${item.snippet}</div>
+                `;
+                resultsContainer.appendChild(div);
+            });
+        }
+
+        function performSearch(query) {
+            if (!query) {
+                renderResults([]);
+                return;
+            }
+            const lowerQuery = query.toLowerCase();
+            const results = searchIndex.filter(item => {
+                const titleMatch = item.title.toLowerCase().includes(lowerQuery);
+                const tagMatch = item.tags.some(tag => tag.toLowerCase().includes(lowerQuery));
+                const snippetMatch = item.snippet.toLowerCase().includes(lowerQuery);
+                return titleMatch || tagMatch || snippetMatch;
+            });
+            renderResults(results);
+        }
+
+        searchInput.addEventListener('input', (e) => performSearch(e.target.value));
+
+        if (tagQuery) {
+            searchInput.value = tagQuery;
+            performSearch(tagQuery);
+        }
+    </script>
+</body>
+</html>

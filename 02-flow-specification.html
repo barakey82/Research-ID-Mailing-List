@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מפרט אוטומציה — ResearchIDContacts</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h3>ניווט</h3>
+            <ul><li><a href="01-hub.html">🏠 דף הבית</a></li><li><a href="00-plan-start_here.html">00-Plan-Start_Here</a></li><li><a href="01-hub.html">01-Hub</a></li><li><a href="02-flow-specification.html">02 - Flow Specification</a></li><li><a href="03-flow-steps.html">03 - Flow Steps</a></li><li><a href="04-excel-structure.html">04 - Excel Structure</a></li><li><a href="05-permissions.html">05 - Permissions</a></li><li><a href="06-logs.html">06 - Logs</a></li></ul>
+        </nav>
+        <main class="content">
+            <h1>מפרט האוטומציה</h1>
+<p>האוטומציה נועדה לסנכרן בין טבלת Excel לבין קבוצת התפוצה "תעודת זהות מחקרית".</p>
+<h2>טריגר</h2>
+<p>When a file is modified (properties only)</p>
+<h2>פעולות עיקריות</h2>
+<ol>
+<li>קריאת נתוני האקסל</li>
+<li>שליפת חברי הקבוצה</li>
+<li>חישוב מי מתווסף ומי מוסר</li>
+<li>עדכון קבוצת התפוצה</li>
+<li>מערכת לוגים</li>
+<li>מייל במקרה של שגיאה</li>
+</ol>
+        </main>
+    </div>
+    <script>
+        // Simple local storage persistence for checkboxes
+        function saveFromCheckbox(checkbox) {
+            localStorage.setItem(checkbox.id, checkbox.checked);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                const saved = localStorage.getItem(cb.id);
+                if (saved !== null) {
+                    cb.checked = (saved === 'true');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

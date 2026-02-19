@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תוכנית פעולה</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h3>ניווט</h3>
+            <ul><li><a href="01-hub.html">🏠 דף הבית</a></li><li><a href="00-plan-start_here.html">00-Plan-Start_Here</a></li><li><a href="01-hub.html">01-Hub</a></li><li><a href="02-flow-specification.html">02 - Flow Specification</a></li><li><a href="03-flow-steps.html">03 - Flow Steps</a></li><li><a href="04-excel-structure.html">04 - Excel Structure</a></li><li><a href="05-permissions.html">05 - Permissions</a></li><li><a href="06-logs.html">06 - Logs</a></li></ul>
+        </nav>
+        <main class="content">
+            <h1>🚀 שלב 0 — מה יש לך כבר</h1>
+<p>✔ כל קבצי התיעוד ב‑Obsidian<br />
+✔ קובץ האקסל בענן (OneDrive)<br />
+✔ טבלה בשם <strong>ResearchIDContacts</strong><br />
+✔ כל שלבי ה‑Flow כתובים<br />
+❗ מה שחסר:</p>
+<ul>
+<li>קבוצה ארגונית (DL)</li>
+<li>הרשאות</li>
+<li>Flow אמיתי ב‑Power Automate</li>
+</ul>
+<hr />
+<h1>🚀 שלב 1 — יצירת Distribution List בארגון</h1>
+<p>את זה <strong>אתה לא יוצר</strong> — זה IT/365 Admin של בר‑אילן.</p>
+<p>שלח להם (העתק/הדבק):</p>
+<hr />
+<h2>📩 הודעה ל‑IT (מוכנה לשליחה)</h2>
+<p><strong>נושא:</strong> יצירת קבוצת תפוצה ארגונית — תעודת זהות מחקרית</p>
+<p>שלום,<br />
+אנא צרו עבורי קבוצת תפוצה ארגונית מסוג <strong>Distribution List</strong> בשם:</p>
+<p><strong>תעודת זהות מחקרית</strong><br />
+כתובת:<br />
+<strong>ResearchID@biu.ac.il</strong><br />
+(או שם דומה המקובל אצלכם)</p>
+<p>אנא הגדירו את ה‑Owners הבאים:</p>
+<ul>
+<li>ברק רייכר</li>
+<li>ליאת לביא</li>
+<li>עמית חדד</li>
+<li>עפרי שטרית</li>
+<li>מאי רוזנטל</li>
+</ul>
+<p>הקבוצה תשמש כמקור הרשאות אוטומטי במערכת “תעודת זהות מחקרית”.</p>
+<p>בתודה,<br />
+ברק</p>
+<hr />
+<h1>🚀 שלב 2 — קבלת פרטי הקבוצה</h1>
+<p>IT יחזירו לך אחד משני דברים:</p>
+<ol>
+<li><strong>Group ID</strong></li>
+<li><strong>אישור שהקבוצה קיימת</strong> (ואז תוכל לאתר אותה ב‑Azure AD)</li>
+</ol>
+<p>תרשום את ה‑Group ID בקובץ Obsidian שלך ב‑Hub.</p>
+<hr />
+<h1>🚀 שלב 3 — יצירת תיקיית הלוגים OneDrive</h1>
+<p>בתיקייה שבה נמצא קובץ האקסל צור תיקייה נוספת:</p>
+<pre><code>Logs/
+</code></pre>
+<p>אליה ה‑Flow יכתוב:</p>
+<pre><code>ResearchIDContacts_Log.xlsx
+</code></pre>
+<p>(הקובץ יווצר אוטומטית בריצה הראשונה)</p>
+<hr />
+<h1>🚀 שלב 4 — בניית ה‑Flow ב‑Power Automate</h1>
+<p>בשלב הזה אתה פשוט הולך לפי המסמך:</p>
+<p>📁 <a href="#" class="internal-link broken"><strong>03 - Flow Steps.md</strong></a></p>
+<p>כל צעד שם = פעולה אחת ב‑Power Automate.</p>
+<p>המקומות היחידים שבהם צריך להקליד דברים:</p>
+<h3>✔ שם הטבלה:</h3>
+<pre><code>ResearchIDContacts
+</code></pre>
+<h3>✔ Group ID של ה‑DL</h3>
+<p>(שקיבלת מה‑IT)</p>
+<h3>✔ מיקום הקובץ</h3>
+<p>בחר אותו מה־picker של OneDrive.</p>
+<p>התוצאה: Flow חדש עובד ומוכן.</p>
+<hr />
+<h1>🚀 שלב 5 — בדיקת האוטומציה (Dry Run)</h1>
+<p>שנה דבר קטן בקובץ:</p>
+<p>למשל:</p>
+<ol>
+<li>שינוי כתובת מייל אחת (או הוספת שורה חדשה)</li>
+<li>שמור את הקובץ</li>
+</ol>
+<p>ב‑Power Automate:</p>
+<ul>
+<li>פתח את ה‑Flow</li>
+<li>בדוק כרטיסיית <strong>Runs</strong></li>
+<li>תראה ריצה חדשה</li>
+</ul>
+<p>אם הצליח →<br />
+תראה שה‑DL עודכן ישירות ב‑Azure AD<br />
+(ותוכל לבדוק גם באופיס 365 Admin).</p>
+<hr />
+<h1>🚀 שלב 6 — בדיקת לוגים</h1>
+<p>אחרי הריצה:</p>
+<h3>✔ בתיקייה Logs</h3>
+<p>נוצר הקובץ:</p>
+<pre><code>ResearchIDContacts_Log.xlsx
+</code></pre>
+<h3>✔ ב‑Flow Run History</h3>
+<p>תחת Compose Summary<br />
+תראה JSON:</p>
+<ul>
+<li>Added</li>
+<li>Removed</li>
+<li>UsersInExcel</li>
+<li>UsersInGroup</li>
+</ul>
+<hr />
+<h1>🚀 שלב 7 — פריסה מלאה (Production)</h1>
+<p>אין כאן עוד מה לעשות.<br />
+ברגע שהקובץ בטבלת Excel נשמר →<br />
+האוטומציה מתניעה →<br />
+ה‑Distribution List תמיד נשארת מעודכנת.</p>
+<p>אף אחד לא צריך לגעת יותר בקבוצה.</p>
+<hr />
+<h1>🚀 שלב 8 — תחזוקה (Maintenance)</h1>
+<p>כל מה שאתה צריך בעתיד:</p>
+<ul>
+<li>להוסיף/להסיר אנשים בקובץ Excel</li>
+<li>לוודא שהקובץ לא זז מהמיקום</li>
+<li>לבדוק את הלוג אם יש תקלות</li>
+</ul>
+<p>זהו.</p>
+<hr />
+<h1>🎯 סיכום אולטרה‑קצר</h1>
+<p>להתקדם מפה:</p>
+<ol>
+<li>לבקש מה‑IT ליצור את קבוצת התפוצה</li>
+<li>לקבל את Group ID</li>
+<li>לבנות Flow לפי <a href="#" class="internal-link broken">03‑Flow Steps</a></li>
+<li>להריץ Dry‑Run</li>
+<li>לוודא לוגים</li>
+<li>לסגור עניין — אוטומציה פעילה</li>
+</ol>
+        </main>
+    </div>
+    <script>
+        // Simple local storage persistence for checkboxes
+        function saveFromCheckbox(checkbox) {
+            localStorage.setItem(checkbox.id, checkbox.checked);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                const saved = localStorage.getItem(cb.id);
+                if (saved !== null) {
+                    cb.checked = (saved === 'true');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

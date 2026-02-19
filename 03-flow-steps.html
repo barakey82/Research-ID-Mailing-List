@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שלבי בניית Flow — ResearchIDContacts Auto Sync</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h3>ניווט</h3>
+            <ul><li><a href="01-hub.html">🏠 דף הבית</a></li><li><a href="00-plan-start_here.html">00-Plan-Start_Here</a></li><li><a href="01-hub.html">01-Hub</a></li><li><a href="02-flow-specification.html">02 - Flow Specification</a></li><li><a href="03-flow-steps.html">03 - Flow Steps</a></li><li><a href="04-excel-structure.html">04 - Excel Structure</a></li><li><a href="05-permissions.html">05 - Permissions</a></li><li><a href="06-logs.html">06 - Logs</a></li></ul>
+        </nav>
+        <main class="content">
+            <h1>שלבי בניית ה-Flow</h1>
+<p>מסמך זה מפרט את כל שלבי ההקמה של האוטומציה המסנכרנת בין טבלת האקסל לבין קבוצת התפוצה.</p>
+<h2>1) יצירת Flow חדש</h2>
+<ul>
+<li>פתח Power Automate</li>
+<li>Create → Automated Cloud Flow</li>
+<li>שם: <code>ResearchIDContacts – Auto Sync DL</code></li>
+<li>טריגר: <strong>When a file is modified (properties only)</strong></li>
+</ul>
+<h2>2) בחירת הקובץ</h2>
+<ul>
+<li>OneDrive for Business</li>
+<li>בחירת הקובץ לפי הנתיב בענן</li>
+</ul>
+<h2>3) Get file content</h2>
+<p>OneDrive for Business → <em>Get file content using path</em></p>
+<h2>4) קריאת הטבלה</h2>
+<p>Excel Online (Business) → <em>List rows present in a table</em></p>
+<p>Table name:<br />
+<code>ResearchIDContacts</code></p>
+<h2>5) הפקת רשימת מיילים מהאקסל</h2>
+<p>Compose – ExcelEmails:</p>
+<pre><code>@select(
+  body('List_rows_present_in_a_table')?['value'],
+  'Email'
+)
+</code></pre>
+<h2>6) שליפת רשימת משתמשים מהקבוצה</h2>
+<p>Azure AD → <em>Get group members</em></p>
+<p>Compose – GroupEmails:</p>
+<pre><code>@select(
+  body('Get_group_members')?['value'],
+  'mail'
+)
+</code></pre>
+<h2>7) חישוב מי להוסיף ומי להסיר</h2>
+<p>Compose – ToAdd:</p>
+<pre><code>@except(
+  outputs('ExcelEmails'),
+  outputs('GroupEmails')
+)
+</code></pre>
+<p>Compose – ToRemove:</p>
+<pre><code>@except(
+  outputs('GroupEmails'),
+  outputs('ExcelEmails')
+)
+</code></pre>
+<h2>8) הוספת משתמשים</h2>
+<p>Apply to each → items('ToAdd')</p>
+<p>פעולה:<br />
+Azure AD → <em>Add user to group</em></p>
+<h2>9) הסרת משתמשים</h2>
+<p>Apply to each → items('ToRemove')</p>
+<p>פעולה:<br />
+Azure AD → <em>Remove user from group</em></p>
+<h2>10) כתיבת לוגים לקובץ</h2>
+<p>Add row into a table<br />
+קובץ: <code>ResearchIDContacts_Log.xlsx</code></p>
+<p>עמודות:<br />
+- Timestamp = utcNow()<br />
+- Action = Add / Remove<br />
+- Email = פריט מהלולאה<br />
+- Result = Success<br />
+- Notes = ""</p>
+<h2>11) לוג פנימי</h2>
+<p>Compose – Summary:</p>
+<pre><code>{
+ &quot;RunTimestamp&quot;: &quot;@utcNow()&quot;,
+ &quot;UsersInExcel&quot;: &quot;@length(outputs('ExcelEmails'))&quot;,
+ &quot;UsersInGroup&quot;: &quot;@length(outputs('GroupEmails'))&quot;,
+ &quot;Added&quot;: &quot;@outputs('ToAdd')&quot;,
+ &quot;Removed&quot;: &quot;@outputs('ToRemove')&quot;,
+ &quot;Result&quot;: &quot;Success&quot;
+}
+</code></pre>
+<h2>12) מייל במקרה של שגיאה</h2>
+<p>Send email (V2)</p>
+<p>Run After → <strong>has failed</strong></p>
+<p>To:<br />
+barak.reicher@biu.ac.il</p>
+<p>Subject:<br />
+<code>ResearchIDContacts — Flow Error</code></p>
+<hr />
+<h1>סיום</h1>
+<p>האוטומציה מוכנה. ניתן להעתיק קובץ זה ישירות ל-Obsidian.</p>
+        </main>
+    </div>
+    <script>
+        // Simple local storage persistence for checkboxes
+        function saveFromCheckbox(checkbox) {
+            localStorage.setItem(checkbox.id, checkbox.checked);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                const saved = localStorage.getItem(cb.id);
+                if (saved !== null) {
+                    cb.checked = (saved === 'true');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
